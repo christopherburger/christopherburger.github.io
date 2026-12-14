@@ -15,7 +15,7 @@
             --card-bg: #f7f9fb;
             --border: #dce3ea;
             --hover-border: #79aee0;
-            --coming-soon-bg: #e0e0e0;
+            --planned-bg: #e0e0e0;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -27,7 +27,7 @@
                 --card-bg: #242b33;
                 --border: #3b4551;
                 --hover-border: #83bbf2;
-                --coming-soon-bg: #383838;
+                --planned-bg: #383838;
             }
         }
 
@@ -51,18 +51,28 @@
             font-weight: 550;
             text-decoration: none;
         }
-
         .back-link:hover { text-decoration: underline; }
-
-        header { margin-bottom: 2rem; }
+        header { margin-bottom: 2.5rem; }
         h1 { margin: 0 0 0.35rem; font-size: clamp(1.7rem, 3vw, 2rem); line-height: 1.2; }
         .subtitle { margin: 0; color: var(--muted); font-size: 1rem; }
 
-        /* Four columns on desktop, two on tablets, one on phones. */
+        .course-section + .course-section { margin-top: 2.8rem; }
+        .section-heading {
+            margin-bottom: 1rem;
+            padding-bottom: 0.65rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-heading h2 { margin: 0 0 0.15rem; font-size: 1.35rem; line-height: 1.3; }
+        .section-heading p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
         .courses-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 1rem;
+        }
+        .courses-grid--planned {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.8rem;
         }
 
         .course-card {
@@ -70,7 +80,7 @@
             flex-direction: column;
             gap: 0.85rem;
             min-width: 0;
-            min-height: 183px;
+            min-height: 170px;
             padding: 1.2rem;
             border: 1px solid var(--border);
             border-radius: 10px;
@@ -78,8 +88,6 @@
             color: var(--text);
             text-decoration: none;
         }
-
-        /* Make actual links discoverable, without visually hiding future courses. */
         a.course-card { transition: border-color 140ms ease, background-color 140ms ease; }
         a.course-card:hover { border-color: var(--hover-border); }
         a.course-card:hover .course-name { text-decoration: underline; text-underline-offset: 3px; }
@@ -88,13 +96,7 @@
             outline-offset: 3px;
         }
 
-        .course-icon {
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            color: var(--accent);
-        }
-
+        .course-icon { width: 42px; height: 42px; flex: 0 0 auto; color: var(--accent); }
         .icon-svg {
             display: block;
             width: 100%;
@@ -105,37 +107,33 @@
             stroke-linecap: round;
             stroke-linejoin: round;
         }
+        .course-details { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+        .course-name { margin: 0; font-size: 1.075rem; font-weight: 650; line-height: 1.3; text-wrap: pretty; }
+        .course-status { display: block; margin-top: auto; padding-top: 0.55rem; font-size: 0.78rem; color: var(--muted); }
 
-        .course-name {
-            margin: 0;
-            font-size: 1.075rem;
-            font-weight: 650;
-            line-height: 1.3;
-            text-wrap: pretty;
+        /* Planned courses are smaller, quieter, and retain their original links. */
+        .course-card--compact {
+            flex-direction: row;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 82px;
+            padding: 0.9rem;
+            background: var(--planned-bg);
         }
+        .course-card--compact .course-icon { width: 30px; height: 30px; color: var(--muted); }
+        .course-card--compact .course-name { font-size: 0.98rem; }
+        .course-card--compact .course-status { margin-top: 0.2rem; padding-top: 0; font-size: 0.73rem; }
+        .course-card--next { border-color: var(--hover-border); }
 
-        .course-status {
-            display: block;
-            margin-top: auto;
-            padding-top: 0.2rem;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        footer {
-            margin-top: 3.5rem;
-            color: var(--muted);
-            font-size: 0.8rem;
-            text-align: center;
-        }
-
+        footer { margin-top: 3.5rem; color: var(--muted); font-size: 0.8rem; text-align: center; }
         @media (max-width: 900px) {
-            .courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .courses-grid, .courses-grid--planned { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 540px) {
             body { padding: 24px 16px 36px; }
-            .courses-grid { grid-template-columns: 1fr; }
+            .courses-grid, .courses-grid--planned { grid-template-columns: 1fr; }
             .course-card { min-height: 0; }
+            .course-card--compact { min-height: 70px; }
         }
         @media (prefers-reduced-motion: reduce) {
             a.course-card { transition: none; }
@@ -144,130 +142,139 @@
 </head>
 <body>
     <a href="../" class="back-link">← Back to Main Hub</a>
-
     <header>
         <h1>Course Resources</h1>
-        <p class="subtitle">Notes and resources for courses I teach or am developing.</p>
+        <p class="subtitle">Notes, resources, and forthcoming course projects.</p>
     </header>
 
-    <main class="courses-grid" aria-label="Course resources">
-        <!-- Row 1: Computing and programming -->
-        <a href="./ds-course" class="course-card" style="background-color: var(--coming-soon-bg);">
-            <div class="course-icon">
-                <!-- Data table with a trend line -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="3" y="3" width="18" height="18" rx="2" />
-                    <path d="M3 9h18M9 3v18" />
-                    <path d="m12 17 3-4 2 2 2-4" />
-                </svg>
+    <main>
+        <section class="course-section" aria-labelledby="current-heading">
+            <div class="section-heading">
+                <h2 id="current-heading">Current &amp; In Development</h2>
+                <p>Courses with materials in use or under active preparation.</p>
             </div>
-            <h2 class="course-name">Computing and Data Literacy</h2>
-            <span class="course-status">Coming soon</span>
-        </a>
+            <div class="courses-grid">
+                <a href="/pfes-course" class="course-card">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <rect height="16" rx="2" width="19" x="2.5" y="4"></rect>
+                <path d="m7 9 4 3-4 3M13.5 16H18"></path>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Programming in Python</h3>
+                    <span class="course-status"></span>
+                  </div>
+                </a>
+                  <a href="./python-data-structures-course" class="course-card course-card--compact">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <circle cx="12" cy="4.5" r="2.5"></circle>
+                <circle cx="5" cy="18.5" r="2.5"></circle>
+                <circle cx="19" cy="18.5" r="2.5"></circle>
+                <path d="m10.8 6.7-4.6 9.4M13.2 6.7l4.6 9.4"></path>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Data Structures in Python</h3>
+                    <span class="course-status">In development</span>
+                  </div>
+                </a>
+                <a href="./matlab-course" class="course-card course-card--compact">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <path d="M3 3v18h18"></path>
+                <path d="M5 15c2.8 0 3.1-8 6.7-8s4.2 10 7 10c1.2 0 1.8-1 2.3-2"></path>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Programming in MATLAB</h3>
+                    <span class="course-status">In development</span>
+                  </div>
+                </a>
+                <a href="./probability-course" class="course-card">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <path d="M2 20h20"></path>
+                <path d="M3 19c4.5 0 4.5-14 9-14s4.5 14 9 14"></path>
+                <path d="M12 5v15" stroke-dasharray="2 2"></path>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Probability, Uncertainty and Inference</h3>
+                    <span class="course-status">In development</span>
+                  </div>
+                </a>
+                <div class="course-card">
+                  <div class="course-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M9 5h3a7 7 0 0 1 0 14H9z" />
+                  <path d="M2 9h7M2 15h7M19 12h3" />
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Introduction to Logic</h3>
+                    <span class="course-status">In development · Working title</span>
+                  </div>
+                </div>
+            </div>
+        </section>
 
-        <a href="/pfes-course" class="course-card">
-            <div class="course-icon">
-                <!-- Command-line prompt -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <rect x="2.5" y="4" width="19" height="16" rx="2" />
-                    <path d="m7 9 4 3-4 3M13.5 16H18" />
-                </svg>
+        <section class="course-section" aria-labelledby="planned-heading">
+            <div class="section-heading">
+                <h2 id="planned-heading">Planned Courses</h2>
+                <p>Longer-term projects. These course pages may not yet be ready.</p>
             </div>
-            <h2 class="course-name">Programming in Python</h2>
-            <span class="course-status">In development</span>
-        </a>
-
-        
-            <a href="./python-data-structures-course" class="course-card" style="background-color: var(--coming-soon-bg);">
-            <div class="course-icon">
-                <!-- Binary tree -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="4.5" r="2.5" />
-                    <circle cx="5" cy="18.5" r="2.5" />
-                    <circle cx="19" cy="18.5" r="2.5" />
-                    <path d="m10.8 6.7-4.6 9.4M13.2 6.7l4.6 9.4" />
-                </svg>
+            <div class="courses-grid courses-grid--planned">
+                <div class="course-card course-card--compact course-card--next">
+                  <div class="course-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 4h6v2a2 2 0 0 0 4 0V4h6v6h-2a2 2 0 0 0 0 4h2v6h-6v-2a2 2 0 0 0-4 0v2H4v-6h2a2 2 0 0 0 0-4H4z" />
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Introduction to Problem Solving</h3>
+                    <span class="course-status">Working title</span>
+                  </div>
+                </div>
+                <a href="./ds-course" class="course-card course-card--compact">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <rect height="18" rx="2" width="18" x="3" y="3"></rect>
+                <path d="M3 9h18M9 3v18"></path>
+                <path d="m12 17 3-4 2 2 2-4"></path>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Computing and Data Literacy</h3>
+                  </div>
+                </a>   
+                <a href="./ala-course" class="course-card course-card--compact">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <path d="M7 3H4v18h3M17 3h3v18h-3"></path>
+                <circle cx="10" cy="8" r="1"></circle>
+                <circle cx="15" cy="8" r="1"></circle>
+                <circle cx="10" cy="16" r="1"></circle>
+                <circle cx="15" cy="16" r="1"></circle>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Applied Linear Algebra</h3>
+                  </div>
+                </a>
+                <a href="./risk-course" class="course-card course-card--compact">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <path d="M3.5 17a8.5 8.5 0 0 1 17 0"></path>
+                <path d="M12 17l5-6M5 21h14"></path>
+                <circle cx="12" cy="17" r="1.3"></circle>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Risk and Reliability</h3>
+                  </div>
+                </a>
+                <a href="./cybersecurity-data-analysis-course" class="course-card course-card--compact">
+                  <div class="course-icon"><svg aria-hidden="true" class="icon-svg" focusable="false" viewbox="0 0 24 24">
+                <path d="M12 2 20 5v6c0 5-3.5 8-8 11-4.5-3-8-6-8-11V5z"></path>
+                <path d="M8 16v-3M12 16V9M16 16v-5"></path>
+                </svg></div>
+                  <div class="course-details">
+                    <h3 class="course-name">Data Analysis in Cybersecurity</h3>
+                  </div>
+                </a>
             </div>
-            <h2 class="course-name">Data Structures in Python</h2>
-            <span class="course-status">Coming soon</span>
-        </a>
-
-      
-            <a href="./matlab-course" class="course-card" style="background-color: var(--coming-soon-bg);">
-            <div class="course-icon">
-                <!-- Plot axes with a smooth curve -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M3 3v18h18" />
-                    <path d="M5 15c2.8 0 3.1-8 6.7-8s4.2 10 7 10c1.2 0 1.8-1 2.3-2" />
-                </svg>
-            </div>
-            <h2 class="course-name">Programming in MATLAB</h2>
-            <span class="course-status">Coming soon</span>
-        </a>
-
-        <!-- Row 2: Mathematical foundations and applications -->
-      
-            <a href="./ala-course" class="course-card" style="background-color: var(--coming-soon-bg);">
-            <div class="course-icon">
-                <!-- Matrix brackets and entries -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M7 3H4v18h3M17 3h3v18h-3" />
-                    <circle cx="10" cy="8" r="1" />
-                    <circle cx="15" cy="8" r="1" />
-                    <circle cx="10" cy="16" r="1" />
-                    <circle cx="15" cy="16" r="1" />
-                </svg>
-            </div>
-            <h2 class="course-name">Applied Linear Algebra</h2>
-            <span class="course-status">Coming soon</span>
-        </a>
-
-        <a href="./probability-course" class="course-card">
-            <div class="course-icon">
-                <!-- Probability density curve -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M2 20h20" />
-                    <path d="M3 19c4.5 0 4.5-14 9-14s4.5 14 9 14" />
-                    <path d="M12 5v15" stroke-dasharray="2 2" />
-                </svg>
-            </div>
-            <h2 class="course-name">Probability, Uncertainty and Inference</h2>
-            <span class="course-status">In development</span>
-        </a>
-
-         <a href="./risk-course" class="course-card" style="background-color: var(--coming-soon-bg);">
-            <div class="course-icon">
-                <!-- Reliability / risk gauge -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M3.5 17a8.5 8.5 0 0 1 17 0" />
-                    <path d="M12 17l5-6M5 21h14" />
-                    <circle cx="12" cy="17" r="1.3" />
-                </svg>
-            </div>
-            <h2 class="course-name">Risk and Reliability</h2>
-            <span class="course-status">Coming soon</span>
-        </a>
-
-         <a href="./cybersecurity-data-analysis-course" class="course-card" style="background-color: var(--coming-soon-bg);">
-            <div class="course-icon">
-                <!-- Security shield with analytical bars -->
-                <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                    <path d="M12 2 20 5v6c0 5-3.5 8-8 11-4.5-3-8-6-8-11V5z" />
-                    <path d="M8 16v-3M12 16V9M16 16v-5" />
-                </svg>
-            </div>
-            <h2 class="course-name">Data Analysis in Cybersecurity</h2>
-            <span class="course-status">Coming soon</span>
-        </a>
+        </section>
     </main>
 
-
-<footer>
-    &copy; <span id="year">2026</span> Christopher Burger. All rights reserved.
-</footer>
-
-<script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+    <footer>
+        &copy; <span id="year">2026</span> Christopher Burger. All rights reserved.
+    </footer>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
